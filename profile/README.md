@@ -64,7 +64,7 @@ Every change carries why it exists, who made it and what proved it, on top of gi
 - **A log that can't quietly lose history.** The ledger is anchored at a ref on GitHub; every write moves the anchor on, a log that loses ops is refused, and `cn verify` checks all of it.
 - **Served to agents.** `conaryd` serves the ledger over a Unix socket as JSON-RPC, and `conary-mcp` offers it to agents as MCP tools.
 
-**Status:** early development. `conaryd` records every PR, decides each change's class (`cn class` / `cn policy`), asks for reviews, runs proofs and the merge train (testing ready changes together in one gate run), lands what the evidence allows, and opens undos (by PR, by agent session, or since a point in time, always as a new change). Also runs standalone on standard Linux without Nix via `conary-plugin v5`, with `cn flow pause`/`resume` to halt and resume landings. MIT.<br>
+**Status:** early development. `conaryd` records every PR, decides each change's class (`cn class` / `cn policy`), asks for reviews, runs proofs and the merge train (testing ready changes together in one gate run), lands what the evidence allows, and opens undos (by PR, by agent session, or since a point in time, always as a new change), with `cn flow pause`/`resume` to halt and resume landings. Also runs standalone on standard Linux without Nix from release tarballs or plain Cargo, with a sample non-NixOS systemd unit, and supports external plugins through a versioned plugin contract. MIT.<br>
 [Repository](https://github.com/FieldmouseWorks/Conary) · [Canon](https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md)
 
 ## Principles
