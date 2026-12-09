@@ -11,13 +11,15 @@
       "locked": {
         "lastModified": 1794476207,
         "narHash": "sha256-J03rKoS1soAQ1Mm59PqTN2nARMwiw4I7m442EdVskRQ=",
-        "ref": "refs/heads/main",
+        "ref": "main",
         "rev": "202d1c06990656145a30a290b8dd134f61006b4a",
         "revCount": 584,
         "type": "git",
         "url": "https://github.com/FieldmouseWorks/burrow"
       },
       "original": {
+        "ref": "main",
+        "rev": "202d1c06990656145a30a290b8dd134f61006b4a",
         "type": "git",
         "url": "https://github.com/FieldmouseWorks/burrow"
       }

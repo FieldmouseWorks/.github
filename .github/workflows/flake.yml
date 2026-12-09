@@ -7,9 +7,16 @@
 # it on top), on a GitHub-hosted runner, and attests that tree.
 name: flake
 on:
+  # A PR retargeted onto another branch runs from flake-retarget.yml.
   pull_request:
   push:
     branches: [main, "conary/train/**"]
+# A PR's new run (a push, or a retarget from flake-retarget.yml, which has this
+# name) cancels its last one the moment it's made, every job of it, so a
+# superseded head's legs never hold a runner its new head waits for (burrow#815).
+concurrency:
+  group: ${{ format('{0} {1}', github.workflow, (github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base)) && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id)) }}
+  cancel-in-progress: true
 jobs:
   check:
     uses: FieldmouseWorks/burrow/.github/workflows/flake-check.yml@202d1c06990656145a30a290b8dd134f61006b4a # main
