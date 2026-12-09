@@ -62,10 +62,10 @@ Every change carries why it exists, who made it and what proved it, on top of gi
 - **Every pull request, recorded.** `cn` keeps a ledger of every PR on a machine's repositories: its intent, its author down to the agent session, its revisions, the checks and reviews on them, and where it landed.
 - **`why` for any line.** `cn why FILE:LINE` names the change that brought a line onto trunk, from the ledger or, in any clone, from the git notes Conary writes.
 - **A log that can't quietly lose history.** The ledger is anchored at a ref on GitHub; every write moves the anchor on, a log that loses ops is refused, and `cn verify` checks all of it.
-- **Served to agents.** conaryd serves the ledger read-only over a Unix socket, and an MCP server offers it to agents as tools.
+- **Served to agents.** `conaryd` serves the ledger over a Unix socket as JSON-RPC, and `conary-mcp` offers it to agents as MCP tools.
 
-**Status:** early development. Recording, `why` and undo are done: undo reverts a landed change by its PR, a session's changes or everything since a time, always as a new change. Conary also decides each change's class (`cn class` / `cn policy`), runs the merge train (testing ready changes together in one gate run), and shadows landing decisions alongside burrow's steward as it takes over the steward's jobs one at a time. MIT.<br>
-[Repository](https://github.com/FieldmouseWorks/Conary) · [Roadmap](https://github.com/FieldmouseWorks/Conary/blob/main/docs/DESIGN.md#12-roadmap)
+**Status:** early development. `conaryd` records every PR, decides each change's class (`cn class` / `cn policy`), asks for reviews, runs proofs and the merge train (testing ready changes together in one gate run), lands what the evidence allows, and opens undos (by PR, by agent session, or since a point in time, always as a new change). Also runs standalone on standard Linux without Nix via `conary-plugin v5`, with `cn flow pause`/`resume` to halt and resume landings. MIT.<br>
+[Repository](https://github.com/FieldmouseWorks/Conary) · [Canon](https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md)
 
 ## Principles
 
