@@ -50,10 +50,10 @@ Give coding agents the whole machine, and make nearly everything they do undoabl
 - **System changes that revert themselves.** A new NixOS generation goes live but isn't the boot default; unless it's confirmed within 10 minutes, the old one comes back. A new kernel gets one trial boot and is dropped if it hangs.
 - **Everything current, unattended.** Flake inputs and agent tooling are bumped, built, VM-tested and health-checked before and after; anything that breaks reverts and becomes an agent job. Renovate covers every repository, and new CVEs from CISA KEV, vulnix and osv-scanner become agent jobs the same hour.
 - **Pull requests that land themselves.** An AI reviewer reads each ready PR, agent jobs fix or answer every finding and red check, and the landing pipeline merges the exact head once the review is clean and CI is green. A change the machine's policy classes as documentation alone, touching no one-way path, skips the review and needs green CI alone. Only what can't be undone waits for you.
-- **Modular engines and isolation.** Drive the machine from an interactive operator session, a tailnet dashboard, or GitHub issues, handing work to queued project jobs or to per-engine QEMU microVMs on ZFS clones with filtered egress proxies, modular engine plugins, and explicit capability grants.
+- **Modular engines and isolation.** Drive the machine from an interactive operator session, a tailnet dashboard, or GitHub issues, handing work to queued project jobs or to per-engine QEMU microVMs on ZFS clones with filtered egress proxies and explicit capability grants. Engine surfaces (`anthropic`, `antigravity`, or any Conary `conary-plugin v5` plugin) plug into the same sandboxes and conformance harness (`lib.engineConformance`), with every `proj` role and per-repo PR review running through the same swappable plugin contract.
 
 **Status:** in daily use on one machine; options may still move. MIT.<br>
-[Repository](https://github.com/FieldmouseWorks/burrow) · [Example machine](https://github.com/FieldmouseWorks/burrow/blob/main/examples/minimal.nix)
+[Repository](https://github.com/FieldmouseWorks/burrow) · [Adding an engine](https://github.com/FieldmouseWorks/burrow/blob/main/docs/adding-an-engine.md) · [Example machine](https://github.com/FieldmouseWorks/burrow/blob/main/examples/minimal.nix)
 
 ### [Conary](https://github.com/FieldmouseWorks/Conary) · the ledger and landing engine for code that agents write
 
