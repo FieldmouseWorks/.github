@@ -14,21 +14,33 @@
 
 Fieldmouse Works builds open-source software for ecosystems that are expensive, restrictive, or difficult to leave. You should be able to run the software, understand how it behaves, move your data, and keep operating on your own terms.
 
-Built and maintained by **[Peter Permenter](https://github.com/TusanHomichi)**. The repositories here are built by AI coding agents working under his direction—architecture, specs, review rules, verification gates, and undoable infrastructure—with the workflow itself open-sourced in [burrow](https://github.com/FieldmouseWorks/burrow) and [Conary](https://github.com/FieldmouseWorks/Conary). The current focus is machines run with AI coding agents and the record of the code they write, upgrade paths for old Linux machines, and self-hosted software for emergency communications.
+Built and maintained by **[Peter Permenter](https://github.com/TusanHomichi)**. The repositories here are built by AI coding agents working under his direction—architecture, specs, workspace rules, deterministic verification gates, signed provenance, and undoable NixOS infrastructure—with the infrastructure itself open-sourced in [Conary](https://github.com/FieldmouseWorks/Conary) and [burrow](https://github.com/FieldmouseWorks/burrow). Current work focuses on provenance and reversibility for agent-written code, undoable NixOS hosts, proven upgrade paths for legacy Linux machines, and open self-hosted software for emergency communications.
 
 ## Projects
 
-### [Consolebook](https://github.com/FieldmouseWorks/consolebook) · training records for 911 centers
+### [Conary](https://github.com/FieldmouseWorks/Conary) · signed provenance ledger for code that agents write
 
-Self-hosted training records for 911 centers, with agency-owned data, designed and built by a working 911 dispatcher. `npm run demo` serves a throwaway installation full of invented records; the README has screenshots.
+Every change carries why it exists, who made it, and what proved it, layered on top of plain git and GitHub.
 
-- **The training record, end to end.** Versioned programs, Daily Observation Reports, weekly summaries, task signoffs, and trainee histories, with assignment-scoped access.
-- **Records you can defend.** Finalized records are immutable; corrections create amendments or successor versions. Acknowledgments, retention policies, and holds are built in.
-- **Data you can take with you.** Record exports, trainee packets, and a complete installation export that carries everything except credentials, each of which verifies from the file alone.
-- **Small enough to run yourself.** One executable and one data directory, installed with one command. Upgrades take a validated backup before any database migration.
+- **Every pull request, recorded.** `cn` keeps an append-only, signed op log of every PR on a machine's repositories: its intent, its authoring session, its class, every pushed head, its attested evidence, and where it landed.
+- **`why` from anywhere.** `cn why FILE:LINE` names the change, task, session, and evidence that brought a line onto trunk, from the ledger or from `refs/notes/conary` git notes in any fresh clone.
+- **Reversible without rewriting history.** `cn undo` reverts a single PR, every change one agent session landed across repositories, or everything since a point in time—always as a new change.
+- **Tamper-evident & agent-legible.** The ledger is anchored at a ref on GitHub so a log that loses ops is refused (`cn verify`). `conaryd` serves the ledger read-only over a Unix socket, `conary-mcp` exposes it to agents as MCP tools, and `gate-reuse` serves verified CI check lookups.
 
-**Status:** pre-alpha, [v0.3.0](https://github.com/FieldmouseWorks/consolebook/releases/latest), for development and evaluation only; never use real personnel data. AGPL-3.0-only.<br>
-[Repository](https://github.com/FieldmouseWorks/consolebook) · [Install guide](https://github.com/FieldmouseWorks/consolebook/blob/main/docs/install.md) · [Roadmap](https://github.com/FieldmouseWorks/consolebook/blob/main/docs/roadmap.md) · [Contributing](https://github.com/FieldmouseWorks/consolebook/blob/main/CONTRIBUTING.md)
+**Status:** active development. Recording (`cn init`/`sync`/`ingest`/`backfill`/`verify`), `cn why`, `cn search`, `cn class`, `cn policy`, `cn undo`, `cn attest`, `conaryd`, `conary-mcp`, `gate-reuse`, and standalone Linux setup work today. MIT.<br>
+[Repository](https://github.com/FieldmouseWorks/Conary) · [Standalone setup](https://github.com/FieldmouseWorks/Conary/blob/main/docs/standalone.md) · [Canon](https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md)
+
+### [burrow](https://github.com/FieldmouseWorks/burrow) · NixOS modules and shared tooling for a self-operating, undoable host
+
+Pair an interactive development host with a layered safety net and shared CI infrastructure, so coding agents can work freely because nearly everything they do is undoable.
+
+- **Undo instead of prompts.** `burrow.undo` delegates ZFS `@pre-*` snapshot rights and prunes old snapshots so mistakes on disk are cheap to reverse.
+- **System changes that revert themselves.** `burrow.switch` puts a new NixOS generation live without making it the boot default; unless confirmed (`HOST-confirm`), it reverts automatically. `HOST-boot` gives a new kernel a single GRUB trial boot and falls back if it hangs.
+- **Encrypted backups, health & OOM protection.** Off-site encrypted ZFS-snapshot backups via restic + rclone with daily verification and restore drills (`burrow.backup`), hardware watchdog and `systemd-oomd` (`burrow.ops`), host healthchecks (`burrow.health`, `burrow.heartbeat`), Hetzner out-of-band recovery (`burrow.robot`), and owner alerts (`burrow.notify`).
+- **Shared build, browser & GitHub plumbing.** Signed Nix binary cache writable only by OIDC-attested CI jobs (`burrow.builds`), per-App GitHub installation-token broker (`burrow.github`), socket-activated webhook dispatcher (`burrow.events`), chrooted per-user `sccache` (`burrow.rustCache`), `heavy` build-slot queue and `burrow-eval-reserve` (`burrow.cpu`), on-demand signed-in Chromium via Playwright MCP and noVNC (`burrow.browser`), and Conary ledger integration (`burrow.ledger`).
+
+**Status:** in daily use on one host; options may still move. MIT.<br>
+[Repository](https://github.com/FieldmouseWorks/burrow) · [Canon](https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md) · [Example machine](https://github.com/FieldmouseWorks/burrow/blob/main/examples/minimal.nix)
 
 ### [wend](https://github.com/FieldmouseWorks/wend) · proven upgrade routes for old Linux machines
 
@@ -42,30 +54,28 @@ Upgrade a 2007 server to today, one release at a time, along a path someone alre
 **Status:** early; the fix format may still change. MIT OR Apache-2.0.<br>
 [Repository](https://github.com/FieldmouseWorks/wend) · [Spec](https://github.com/FieldmouseWorks/wend/blob/main/SPEC.md) · [Contributing](https://github.com/FieldmouseWorks/wend/blob/main/CONTRIBUTING.md)
 
-### [burrow](https://github.com/FieldmouseWorks/burrow) · NixOS modules for a machine you run with coding agents
+### [Consolebook](https://github.com/FieldmouseWorks/consolebook) · training records for 911 centers
 
-Give coding agents the whole machine, and make nearly everything they do undoable instead of asking permission for it.
+Self-hosted training records for 911 centers, with agency-owned data, designed and built by a working 911 dispatcher. `npm run demo` serves a throwaway installation full of invented records; the README has screenshots.
 
-- **Undo instead of prompts.** Agents run without permission prompts; a guard takes a ZFS snapshot before anything deletes files. The few one-way doors (wiping disks, flashing firmware, deleting remote data, force-pushing main) still ask.
-- **System changes that revert themselves.** A new NixOS generation goes live but isn't the boot default; unless it's confirmed within 10 minutes, the old one comes back. A new kernel gets one trial boot and is dropped if it hangs.
-- **Everything current, unattended.** Flake inputs and agent tooling are bumped, built, VM-tested and health-checked before and after; anything that breaks reverts and becomes an agent job. Renovate covers every repository, and new CVEs from CISA KEV, vulnix and osv-scanner become agent jobs the same hour.
-- **Pull requests that land themselves.** An AI reviewer reads each ready PR, agent jobs fix or answer every finding and red check, and the landing pipeline merges the exact head once the review is clean and CI is green. A change the machine's policy classes as documentation alone, touching no one-way path, skips the review and needs green CI alone. Only what can't be undone waits for you.
-- **Modular engines and isolation.** Drive the machine from an interactive operator session, a tailnet dashboard, or GitHub issues, handing work to queued project jobs or to per-engine QEMU microVMs on ZFS clones with filtered egress proxies, modular engine plugins, and explicit capability grants.
+- **The training record, end to end.** Versioned programs, Daily Observation Reports, weekly summaries, task signoffs, and trainee histories, with assignment-scoped access.
+- **Records you can defend.** Finalized records are immutable; corrections create amendments or successor versions. Acknowledgments, retention policies, and holds are built in.
+- **Data you can take with you.** Record exports, trainee packets, and a complete installation export that carries everything except credentials, each of which verifies from the file alone.
+- **Small enough to run yourself.** One executable and one data directory, installed with one command. Upgrades take a validated backup before any database migration.
 
-**Status:** in daily use on one machine; options may still move. MIT.<br>
-[Repository](https://github.com/FieldmouseWorks/burrow) · [Example machine](https://github.com/FieldmouseWorks/burrow/blob/main/examples/minimal.nix)
+**Status:** pre-alpha, [v0.3.0](https://github.com/FieldmouseWorks/consolebook/releases/latest), for development and evaluation only; never use real personnel data. AGPL-3.0-only.<br>
+[Repository](https://github.com/FieldmouseWorks/consolebook) · [Install guide](https://github.com/FieldmouseWorks/consolebook/blob/main/docs/install.md) · [Roadmap](https://github.com/FieldmouseWorks/consolebook/blob/main/docs/roadmap.md) · [Contributing](https://github.com/FieldmouseWorks/consolebook/blob/main/CONTRIBUTING.md)
 
-### [Conary](https://github.com/FieldmouseWorks/Conary) · the ledger and landing engine for code that agents write
+### [Callcraft](https://github.com/FieldmouseWorks/callcraft) · open 911 dispatcher training simulator
 
-Every change carries why it exists, who made it and what proved it, on top of git and GitHub.
+A free alternative to closed 911 dispatcher training simulators where the open scenario and rubric format is the product, so agencies keep ownership of their training content.
 
-- **Every pull request, recorded.** `cn` keeps a ledger of every PR on a machine's repositories: its intent, its author down to the agent session, its revisions, the checks and reviews on them, and where it landed.
-- **`why` for any line.** `cn why FILE:LINE` names the change that brought a line onto trunk, from the ledger or, in any clone, from the git notes Conary writes.
-- **A log that can't quietly lose history.** The ledger is anchored at a ref on GitHub; every write moves the anchor on, a log that loses ops is refused, and `cn verify` checks all of it.
-- **Served to agents.** `conaryd` serves the ledger over a Unix socket as JSON-RPC, and `conary-mcp` offers it to agents as MCP tools.
+- **Open content layer.** Portable YAML scenarios, rubrics, and deterministic checklist scoring with evidence linked back to the call transcript.
+- **Self-hosted runner & authoring UI.** Validator, text-mode runner, loopback web UI (`callcraft serve`), native Tauri desktop shell, and structured authoring against the same schema.
+- **Swappable adapters.** Voice and model adapters sit behind the same open format and are configured locally.
 
-**Status:** early development. `conaryd` records every PR, decides each change's class (`cn class` / `cn policy`), asks for reviews, runs proofs and the merge train (testing ready changes together in one gate run), lands what the evidence allows, and opens undos (by PR, by agent session, or since a point in time, always as a new change), with `cn flow pause`/`resume` to halt and resume landings. Also runs standalone on standard Linux without Nix from release tarballs or plain Cargo, with a sample non-NixOS systemd unit, and supports external plugins through a versioned plugin contract. MIT.<br>
-[Repository](https://github.com/FieldmouseWorks/Conary) · [Canon](https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md)
+**Status:** early development. MIT.<br>
+[Repository](https://github.com/FieldmouseWorks/callcraft) · [Roadmap](https://github.com/FieldmouseWorks/callcraft/blob/main/docs/ROADMAP.md)
 
 ## Principles
 
@@ -77,12 +87,12 @@ Every change carries why it exists, who made it and what proved it, on top of gi
 
 Start with the README and contribution guide of the project that interests you. Reproducible bug reports, documentation corrections, and feedback grounded in real workflows are welcome.
 
+- **Conary & burrow:** reports from running them on machines and repositories outside the host they were built on are especially useful.
 - **wend:** a gap report from a real upgrade that broke is the most useful contribution. Fixes come in as pull requests that CI replays.
-- **burrow:** a report from running it on a machine other than the one it was built on is the most useful thing right now.
-- **Consolebook:** use invented examples. Never submit real personnel records or operational data.
+- **Consolebook & Callcraft:** use invented examples only. Never submit real personnel records or operational data.
 
 ## Why the field mouse?
 
 A small creature willing to take on something much larger than itself. That is a useful model for the work here: understand the closed system, then build the open door.
 
-<sub>[fieldmouseworks.com](https://fieldmouseworks.com) ([source](https://github.com/FieldmouseWorks/website)) · [peter@fieldmouseworks.com](mailto:peter@fieldmouseworks.com) · Peter's games live on his [personal profile](https://github.com/TusanHomichi).</sub>
+<sub>[fieldmouseworks.com](https://fieldmouseworks.com) ([source](https://github.com/FieldmouseWorks/website)) · [peter@fieldmouseworks.com](mailto:peter@fieldmouseworks.com) · Peter's hardware emulation crates and native game reconstructions live on his [personal profile](https://github.com/TusanHomichi).</sub>
