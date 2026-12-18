@@ -39,11 +39,10 @@ Use `area: plain sentence` (lowercase after the colon, no trailing period, no `f
 
 ## Build and test
 
-There's nothing to build. `nix flake check` is the gate, the same locally and
-in CI: lychee, offline, over every Markdown file, with the profile's
-`raw.githubusercontent.com` URLs for this repo mapped onto the checkout, so
-every local link, image and `#fragment` must be found. External links aren't
-checked. `nix develop` has lychee.
+There's nothing to build. CI (`.github/workflows/ci.yml`) runs `lychee` offline
+over every Markdown file, with the profile's `raw.githubusercontent.com` URLs
+for this repo mapped onto the checkout, so every local link, image, and
+`#fragment` must be found. External links aren't checked.
 
 <!-- house:prs v1 begin. Copied from FieldmouseWorks/burrow house/prs.md, verbatim. Change it there, not here. -->
 ## Pull requests
