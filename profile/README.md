@@ -25,19 +25,19 @@ Every change carries why it exists, who made it, and what proved it, layered on 
 - **Every pull request, recorded.** `cn` keeps an append-only, signed op log of every PR on a machine's repositories: its intent, its authoring session, its class, every pushed head, its attested evidence, and where it landed.
 - **`why` from anywhere.** `cn why FILE:LINE` names the change, task, session, and evidence that brought a line onto trunk, from the ledger or from `refs/notes/conary` git notes in any fresh clone.
 - **Reversible without rewriting history.** `cn undo` reverts a single PR, every change one agent session landed across repositories, or everything since a point in time—always as a new change.
-- **Tamper-evident & agent-legible.** The ledger is anchored at a ref on GitHub so a log that loses ops is refused (`cn verify`). `conaryd` serves the ledger read-only over a Unix socket, `conary-mcp` exposes it to agents as MCP tools, and `gate-reuse` serves verified CI check lookups.
+- **Tamper-evident & agent-legible.** The ledger is anchored at a ref on GitHub so a log that loses ops is refused (`cn verify`). `conaryd` serves the ledger read-only over a Unix socket and `conary-mcp` exposes it to agents as MCP tools.
 
-**Status:** active development. Recording (`cn init`/`sync`/`ingest`/`backfill`/`verify`), `cn why`, `cn search`, `cn class`, `cn policy`, `cn undo`, `cn attest`, `conaryd`, `conary-mcp`, `gate-reuse`, and standalone Linux setup work today. MIT.<br>
+**Status:** active development. Recording (`cn init`/`sync`/`ingest`/`backfill`/`verify`), `cn why`, `cn search`, `cn class`, `cn policy`, `cn undo`, `cn attest`, `conaryd`, `conary-mcp`, and standalone Linux setup work today. MIT.<br>
 [Repository](https://github.com/FieldmouseWorks/Conary) · [Standalone setup](https://github.com/FieldmouseWorks/Conary/blob/main/docs/standalone.md) · [Canon](https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md)
 
-### [burrow](https://github.com/FieldmouseWorks/burrow) · NixOS modules and shared tooling for a self-operating, undoable host
+### [burrow](https://github.com/FieldmouseWorks/burrow) · reusable NixOS modules for an undoable agent host
 
-Pair an interactive development host with a layered safety net and shared CI infrastructure, so coding agents can work freely because nearly everything they do is undoable.
+Turn a NixOS machine into the agent's hands while keeping layered recovery and human takeover rails, so coding agents can work freely because nearly everything they do is undoable.
 
 - **Undo instead of prompts.** `burrow.undo` delegates ZFS `@pre-*` snapshot rights and prunes old snapshots so mistakes on disk are cheap to reverse.
 - **System changes that revert themselves.** `burrow.switch` puts a new NixOS generation live without making it the boot default; unless confirmed (`HOST-confirm`), it reverts automatically. `HOST-boot` gives a new kernel a single GRUB trial boot and falls back if it hangs.
 - **Encrypted backups, health & OOM protection.** Off-site encrypted ZFS-snapshot backups via restic + rclone with daily verification and restore drills (`burrow.backup`), hardware watchdog and `systemd-oomd` (`burrow.ops`), host healthchecks (`burrow.health`, `burrow.heartbeat`), Hetzner out-of-band recovery (`burrow.robot`), and owner alerts (`burrow.notify`).
-- **Shared build, browser & GitHub plumbing.** Signed Nix binary cache writable only by OIDC-attested CI jobs (`burrow.builds`), per-App GitHub installation-token broker (`burrow.github`), socket-activated webhook dispatcher (`burrow.events`), chrooted per-user `sccache` (`burrow.rustCache`), `heavy` build-slot queue and `burrow-eval-reserve` (`burrow.cpu`), on-demand signed-in Chromium via Playwright MCP and noVNC (`burrow.browser`), and Conary ledger integration (`burrow.ledger`).
+- **Agent hands with human takeover.** Per-App GitHub installation-token broker over Unix sockets (`burrow.github`), chrooted per-user `sccache` (`burrow.rustCache`), and on-demand signed-in Chromium via Playwright MCP and noVNC (`burrow.browser`).
 
 **Status:** in daily use on one host; options may still move. MIT.<br>
 [Repository](https://github.com/FieldmouseWorks/burrow) · [Canon](https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md) · [Example machine](https://github.com/FieldmouseWorks/burrow/blob/main/examples/minimal.nix)
