@@ -7,9 +7,9 @@ banners.
 
 ## Check it
 
-`nix flake check` checks every link, image and `#fragment` in the Markdown
-offline (lychee), including the banners the profile loads from
-`raw.githubusercontent.com`. CI runs the same on every PR.
+`lychee --offline` checks every link, image and `#fragment` in the Markdown,
+including the banners the profile loads from `raw.githubusercontent.com`. CI
+runs the same check in `.github/workflows/ci.yml` on every PR.
 
 ## Publish
 
