@@ -1,0 +1,109 @@
+{
+  "conary": "note v1",
+  "change": "7dgc4hg6pcbyx0aed75a5nwwp3",
+  "repo": {
+    "owner": "FieldmouseWorks",
+    "name": ".github"
+  },
+  "pr": 235,
+  "url": "https://github.com/FieldmouseWorks/.github/pull/235",
+  "summary": "ci: enable path-filtered codeql and update burrow pin",
+  "task": null,
+  "author": {
+    "kind": "person",
+    "login": "TusanHomichi",
+    "id": 41281403,
+    "session": null
+  },
+  "landing": {
+    "revision": "4bcd7436294322e69f19c0befc5b0d273bddf01af9f2831721826bfaf2e1c9c6",
+    "before": "a3e49cb80d91b32bc0ace656cdc8bdbe43e6ed1f",
+    "after": "5f9945fe55c0dcc34bb19ab662d18bf62fd1c1e5",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1797579799000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "check / check",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249482041/job/154983043195"
+    },
+    {
+      "kind": "ci",
+      "check": "check / leg 1 of 1",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249482041/job/154982207943"
+    },
+    {
+      "kind": "ci",
+      "check": "CodeQL",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/runs/154981563526"
+    },
+    {
+      "kind": "ci",
+      "check": "codeql / analyze (actions)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249482052/job/154981351668"
+    },
+    {
+      "kind": "ci",
+      "check": "check / plan",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249482041/job/154981148871"
+    },
+    {
+      "kind": "ci",
+      "check": "check / commits",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249482041/job/154981095540"
+    },
+    {
+      "kind": "ci",
+      "check": "check / lane into main",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249482041/job/154981095214"
+    },
+    {
+      "kind": "ci",
+      "check": "codeql / pick",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249482052/job/154981094228"
+    },
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249481445/job/154981092876"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#235)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249481445"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#235)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249481445"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#235)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249481445"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#235)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50249481445"
+    }
+  ]
+}
