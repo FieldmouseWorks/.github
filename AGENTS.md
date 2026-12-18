@@ -45,22 +45,26 @@ in CI: lychee, offline, over every Markdown file, with the profile's
 every local link, image and `#fragment` must be found. External links aren't
 checked. `nix develop` has lychee.
 
+<!-- house:prs v1 begin. Copied from FieldmouseWorks/burrow house/prs.md, verbatim. Change it there, not here. -->
 ## Pull requests
 
-Open PRs ready for review, never as drafts, and leave them to the steward: it
-asks Codex for a review, and once Codex finds nothing on your head, every
-review thread is resolved and CI is green, it merges the PR. Fix or answer
-every finding: push the fix and reply with the commit, or reply with why it's
-wrong, then resolve the thread. Don't merge it yourself.
+- One task, one PR: finish the task and open one ready-for-review PR (never draft, no stacks). Rule or workflow changes land in their own PR first.
+- Answer every review finding, push fixes or explain why not, resolve all threads, and merge once CI is green.
+<!-- house:prs end -->
 
 ## Code Review Rules
 
-For reviewers, Codex included. Flag as P1:
+<!-- house:review v1 begin. Copied from FieldmouseWorks/burrow house/review.md, verbatim. Change it there, not here. -->
+For reviewers, the review bot included. Flag as P1:
 
 - a change that makes a check pass without fixing the thing it checks
 - tests or checks weakened, skipped or deleted to get green
 - secrets, tokens or personal data in the diff or the logs it adds
 - behavior changed beyond what the PR says it does
+<!-- house:review end -->
+
+Also flag as P1:
+
 - a broken org page: an image, link or `#fragment` that no longer resolves,
   or an asset renamed or removed while the page still points at it
 - a claim about a project (status, features, license) its own README doesn't
