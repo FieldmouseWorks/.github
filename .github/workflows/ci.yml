@@ -1,0 +1,21 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links and assets
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress --include-fragments
+            --remap 'https://raw\.githubusercontent\.com/FieldmouseWorks/\.github/main/(.*) file://${{ github.workspace }}/$1'
+            --root-dir "${{ github.workspace }}"
+            ./*.md profile/*.md
+          fail: true
