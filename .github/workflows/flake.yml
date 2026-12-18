@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    uses: FieldmouseWorks/burrow/.github/workflows/flake-check.yml@678b62e308335599eb317d41f74309da6e28e1dc # main
+    uses: FieldmouseWorks/burrow/.github/workflows/flake-check.yml@0f0a7ce1787791ea4369fa98ef616e6b24c4b623 # main
     # What the shared workflow asks for to attest its result for Conary's
     # ledger. A called job gets no more than its caller grants, and asking for
     # more than that fails the run before it starts.
@@ -22,3 +22,6 @@ jobs:
       contents: read
       id-token: write
       attestations: write
+    with:
+      docs-paths: README.md AGENTS.md CLAUDE.md docs/**
+      docs-checks: links secrets
