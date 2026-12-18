@@ -1,0 +1,67 @@
+{
+  "conary": "note v1",
+  "change": "0kq0ww4r52qknjemqxsjy5t7dk",
+  "repo": {
+    "owner": "FieldmouseWorks",
+    "name": ".github"
+  },
+  "pr": 237,
+  "url": "https://github.com/FieldmouseWorks/.github/pull/237",
+  "summary": "docs: align readme with native ci and bump house pin",
+  "task": null,
+  "author": {
+    "kind": "person",
+    "login": "TusanHomichi",
+    "id": 41281403,
+    "session": null
+  },
+  "landing": {
+    "revision": "6998bccef39c1075422ff4fc86d37fd935c3e823c6bce7707f964e5781734bab",
+    "before": "8ec40eaebb62b48e9a173de7af96dbe41ee2bda3",
+    "after": "eb02d49cbe2e6005c14bc68316e9097e35471beb",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1797636784000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50410967960/job/155537008896"
+    },
+    {
+      "kind": "ci",
+      "check": "check",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50410967958/job/155537008605"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#237)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50410967960"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#237)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50410967960"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#237)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50410967960"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#237)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50410967960"
+    }
+  ]
+}
