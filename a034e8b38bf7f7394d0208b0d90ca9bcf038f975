@@ -1,0 +1,67 @@
+{
+  "conary": "note v1",
+  "change": "5g0f2tymk62m617ftw3pyeez63",
+  "repo": {
+    "owner": "FieldmouseWorks",
+    "name": ".github"
+  },
+  "pr": 238,
+  "url": "https://github.com/FieldmouseWorks/.github/pull/238",
+  "summary": "profile: update burrow CLI names to burrow- prefix",
+  "task": null,
+  "author": {
+    "kind": "person",
+    "login": "TusanHomichi",
+    "id": 41281403,
+    "session": null
+  },
+  "landing": {
+    "revision": "4c996b972d668b8228a11ef39710ac09bccddd1c7ece177cd0f9327e9dc2a4fd",
+    "before": "eb02d49cbe2e6005c14bc68316e9097e35471beb",
+    "after": "a034e8b38bf7f7394d0208b0d90ca9bcf038f975",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1797643752000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50425286603/job/155585226080"
+    },
+    {
+      "kind": "ci",
+      "check": "check",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50425286604/job/155585225858"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#238)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50425286603"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#238)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50425286603"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#238)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50425286603"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#238)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/50425286603"
+    }
+  ]
+}
