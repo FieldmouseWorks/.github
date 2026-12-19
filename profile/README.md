@@ -35,7 +35,7 @@ Every change carries why it exists, who made it, and what proved it, layered on 
 Turn a NixOS machine into the agent's hands while keeping layered recovery and human takeover rails, so coding agents can work freely because nearly everything they do is undoable.
 
 - **Undo instead of prompts.** `burrow.undo` delegates ZFS `@pre-*` snapshot rights and prunes old snapshots so mistakes on disk are cheap to reverse.
-- **System changes that revert themselves.** `burrow.switch` puts a new NixOS generation live without making it the boot default; unless confirmed (`HOST-confirm`), it reverts automatically. `HOST-boot` gives a new kernel a single GRUB trial boot and falls back if it hangs.
+- **System changes that revert themselves.** `burrow.switch` puts a new NixOS generation live without making it the boot default; unless confirmed (`burrow-confirm`), it reverts automatically. `burrow-boot` gives a new kernel a single GRUB trial boot and falls back if it hangs.
 - **Encrypted backups, health & OOM protection.** Off-site encrypted ZFS-snapshot backups via restic + rclone with daily verification and restore drills (`burrow.backup`), hardware watchdog and `systemd-oomd` (`burrow.ops`), host healthchecks (`burrow.health`, `burrow.heartbeat`), Hetzner out-of-band recovery (`burrow.robot`), and owner alerts (`burrow.notify`).
 - **Agent hands with human takeover.** Per-App GitHub installation-token broker over Unix sockets (`burrow.github`), chrooted per-user `sccache` (`burrow.rustCache`), and on-demand signed-in Chromium via Playwright MCP and noVNC (`burrow.browser`).
 
