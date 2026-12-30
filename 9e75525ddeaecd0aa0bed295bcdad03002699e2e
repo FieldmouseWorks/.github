@@ -1,0 +1,67 @@
+{
+  "conary": "note v1",
+  "change": "0redw3zk8jk54jhkrc1md89aze",
+  "repo": {
+    "owner": "FieldmouseWorks",
+    "name": ".github"
+  },
+  "pr": 239,
+  "url": "https://github.com/FieldmouseWorks/.github/pull/239",
+  "summary": "build: stop ignoring unused Nix build links",
+  "task": null,
+  "author": {
+    "kind": "agent",
+    "login": "TusanHomichi",
+    "id": 41281403,
+    "session": null
+  },
+  "landing": {
+    "revision": "ba556cb5dd51119eb8d2218505db61382476c466359e5cd05ba5212e0cb42df4",
+    "before": "a034e8b38bf7f7394d0208b0d90ca9bcf038f975",
+    "after": "9e75525ddeaecd0aa0bed295bcdad03002699e2e",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1798669259000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "check",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/52851510411/job/163610038452"
+    },
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/52851510321/job/163610037983"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#239)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/52851510321"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#239)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/52851510321"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#239)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/52851510321"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#239)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/.github/actions/runs/52851510321"
+    }
+  ]
+}
